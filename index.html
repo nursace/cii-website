@@ -358,7 +358,6 @@ function hero(c){let i=0;while(i<KF.length-2&&KF[i+1][0]<=c)i++;const a=KF[i],b=
  let hit=0;$('thr').innerHTML=[-70,-38,-6].map((yy,n)=>{const f=((c/T*3+n/3)%1),xx=-16+f*92;if(xx>50){hit=Math.max(hit,1-(xx-50)/26);if(hit===1-(xx-50)/26)$('hit').setAttribute('cy',yy);return''}return`<path d="M${xx-26} ${yy}H${xx}" stroke="#ff8d7a" stroke-width="3" stroke-dasharray="7 6"/><circle cx="${xx}" cy="${yy}" r="7" fill="#ff6b57"/>`}).join('');
  $('hit').setAttribute('opacity',hit);$('hit').setAttribute('r',8+(1-hit)*16)}
 let clock=3.1;hero(clock);if(!calm)live(document.querySelector('.hero figure'),dt=>{clock=(clock+dt)%T;hero(clock)});
-window.demo={hero:c=>{hero(c)},net:()=>({acc,step})};
 addEventListener('hashchange',()=>route());
 draw();
 }</script>
